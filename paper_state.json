@@ -1,0 +1,604 @@
+{
+  "version": 1,
+  "market": "crypto",
+  "inception_at_utc": "2026-12-21T12:16:18.482259+00:00",
+  "inception_market_date": "2026-12-21",
+  "initial_cash_per_strategy": 100.0,
+  "symbols": [
+    "BTC",
+    "ETH",
+    "BNB",
+    "XRP",
+    "SOL",
+    "TRX",
+    "HYPE",
+    "ZEC",
+    "LEO",
+    "DOGE"
+  ],
+  "strategies": [
+    "sma_cross",
+    "donchian",
+    "momentum",
+    "ema_cross",
+    "macd_trend",
+    "bollinger_reversion",
+    "rsi_reversion",
+    "grid_dip",
+    "dca",
+    "fear_greed"
+  ],
+  "fee_bps": 10.0,
+  "slippage_bps": 5.0,
+  "execute_not_before": "2026-12-22",
+  "last_processed_date": "2026-12-20",
+  "signal_date": "2026-12-20",
+  "pending_weights": {
+    "sma_cross": {
+      "BTC": 0.0,
+      "ETH": 0.0,
+      "BNB": 0.0,
+      "XRP": 0.0,
+      "SOL": 0.0,
+      "TRX": 0.0,
+      "HYPE": 0.0,
+      "ZEC": 0.0,
+      "LEO": 0.0,
+      "DOGE": 0.0
+    },
+    "donchian": {
+      "BTC": 0.0,
+      "ETH": 0.0,
+      "BNB": 0.0,
+      "XRP": 0.0,
+      "SOL": 0.0,
+      "TRX": 0.0,
+      "HYPE": 0.0,
+      "ZEC": 0.0,
+      "LEO": 1.0,
+      "DOGE": 0.0
+    },
+    "momentum": {
+      "BTC": 0.0,
+      "ETH": 0.0,
+      "BNB": 0.0,
+      "XRP": 0.0,
+      "SOL": 0.0,
+      "TRX": 0.0,
+      "HYPE": 0.0,
+      "ZEC": 0.0,
+      "LEO": 0.0,
+      "DOGE": 0.0
+    },
+    "ema_cross": {
+      "BTC": 0.0,
+      "ETH": 0.0,
+      "BNB": 0.0,
+      "XRP": 0.0,
+      "SOL": 0.0,
+      "TRX": 0.0,
+      "HYPE": 0.0,
+      "ZEC": 0.0,
+      "LEO": 0.0,
+      "DOGE": 0.0
+    },
+    "macd_trend": {
+      "BTC": 1.0,
+      "ETH": 1.0,
+      "BNB": 1.0,
+      "XRP": 1.0,
+      "SOL": 1.0,
+      "TRX": 1.0,
+      "HYPE": 1.0,
+      "ZEC": 1.0,
+      "LEO": 0.0,
+      "DOGE": 1.0
+    },
+    "bollinger_reversion": {
+      "BTC": 1.0,
+      "ETH": 0.0,
+      "BNB": 1.0,
+      "XRP": 1.0,
+      "SOL": 1.0,
+      "TRX": 0.0,
+      "HYPE": 0.0,
+      "ZEC": 0.0,
+      "LEO": 0.0,
+      "DOGE": 0.0
+    },
+    "rsi_reversion": {
+      "BTC": 1.0,
+      "ETH": 1.0,
+      "BNB": 1.0,
+      "XRP": 1.0,
+      "SOL": 1.0,
+      "TRX": 1.0,
+      "HYPE": 0.0,
+      "ZEC": 1.0,
+      "LEO": 0.0,
+      "DOGE": 1.0
+    },
+    "grid_dip": {
+      "BTC": 1.0,
+      "ETH": 1.0,
+      "BNB": 1.0,
+      "XRP": 1.0,
+      "SOL": 1.0,
+      "TRX": 0.5,
+      "HYPE": 0.75,
+      "ZEC": 1.0,
+      "LEO": 0.0,
+      "DOGE": 1.0
+    },
+    "dca": {
+      "BTC": 1.0,
+      "ETH": 1.0,
+      "BNB": 1.0,
+      "XRP": 1.0,
+      "SOL": 1.0,
+      "TRX": 1.0,
+      "HYPE": 0.916667,
+      "ZEC": 1.0,
+      "LEO": 1.0,
+      "DOGE": 1.0
+    },
+    "fear_greed": {
+      "BTC": 0.768197,
+      "ETH": 0.527486,
+      "BNB": 0.748529,
+      "XRP": 0.710686,
+      "SOL": 0.651708,
+      "TRX": 0.576588,
+      "HYPE": 0.378256,
+      "ZEC": 0.695764,
+      "LEO": 0.683853,
+      "DOGE": 0.615921
+    }
+  },
+  "accounts": {
+    "sma_cross": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "donchian": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "momentum": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "ema_cross": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "macd_trend": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "bollinger_reversion": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "rsi_reversion": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "grid_dip": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "dca": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    },
+    "fear_greed": {
+      "sleeves": {
+        "BTC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ETH": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "BNB": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "XRP": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "SOL": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "TRX": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "HYPE": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "ZEC": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "LEO": {
+          "cash": 10.0,
+          "shares": 0.0
+        },
+        "DOGE": {
+          "cash": 10.0,
+          "shares": 0.0
+        }
+      }
+    }
+  },
+  "history": [],
+  "main_strategy": null,
+  "main_since": null,
+  "main_switches": []
+}

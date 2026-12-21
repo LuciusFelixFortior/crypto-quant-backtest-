@@ -529,3 +529,19 @@ a repo, proxies never carry trades, funds never mix.
 Star it if the drawdown column saved you from a strategy you were
 about to fund. Fork it, feed it real data, and let the walk-forward
 hurt your feelings before the market does.*
+
+## 前向模拟盘（2026-12-21起，当下数据每日记账）
+
+回测排行榜是历史参考；真正看 $100 能挣多少，跑前向账户：
+
+```bash
+python3 forward_paper.py
+```
+
+前10策略每策略独立 $100 账户（等分市值前10币，每币$10），
+2026-12-21 设立。已完成日线（UTC）收盘算信号并锁定进
+`paper_state.json`，下一根日线开盘成交（手续费10bps+滑点5bps），
+`paper_ledger.csv` 每日记净值、`paper_trades.csv` 记逐笔成交、
+`reports/forward-日期.md` 出日报（含当下标记价与明日目标仓位）。
+前向满20个交易日后净值最高者自动成为主力策略，挑战者高出2%
+才切换。纯模拟，不下真单。
