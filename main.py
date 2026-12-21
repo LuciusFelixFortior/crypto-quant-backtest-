@@ -919,6 +919,43 @@ _register(StrategyInfo(
     strat_volatility_target))
 
 
+# Ranked top-10 strategy set (2026-12-21): trend first, then
+# mean-reversion / scaling / sentiment. Order is the ranking, not a
+# performance promise. 前10策略排名：趋势优先。
+TOP10_STRATEGIES = [
+    "sma_cross",        # 1 双均线
+    "donchian",         # 2 唐奇安突破
+    "momentum",         # 3 时间序列动量
+    "ema_cross",        # 4 EMA交叉
+    "macd_trend",       # 5 MACD趋势
+    "bollinger_reversion",  # 6 布林带回归
+    "rsi_reversion",    # 7 RSI均值回归
+    "grid_dip",         # 8 网格抄底
+    "dca",              # 9 定投建仓
+    "fear_greed",       # 10 恐惧贪婪代理
+]
+
+# Market-cap top-10 tradable coins as of 2026-12-21 (CoinPaprika).
+# Literal top 10 includes USDT (#3), USDC (#4) stablecoins and
+# STETH (#10, staked ETH duplicate) — excluded for trading, next
+# tradable coins fill in. 市值前10可交易版：剔除稳定币与质押重复。
+TOP10_COINS = [
+    # (symbol, name, market_cap_rank, yahoo_ticker or None)
+    ("BTC", "Bitcoin", 1, "BTC-USD"),
+    ("ETH", "Ethereum", 2, "ETH-USD"),
+    ("BNB", "BNB", 5, "BNB-USD"),
+    ("XRP", "XRP", 6, "XRP-USD"),
+    ("SOL", "Solana", 7, "SOL-USD"),
+    ("TRX", "TRON", 8, "TRX-USD"),
+    ("HYPE", "Hyperliquid", 9, None),  # Coinbase HYPE-USD
+    ("ZEC", "Zcash", 11, "ZEC-USD"),
+    ("LEO", "LEO Token", 12, "LEO-USD"),
+    ("DOGE", "Dogecoin", 14, "DOGE-USD"),
+]
+
+INITIAL_CASH_USD = 100.0  # 初始资金100美元，10币等分每币10美元
+
+
 def strategy_weights(name: str, bars, params: Optional[dict] = None) -> list:
     """Validated target weights for a named strategy."""
     if name not in STRATEGIES:

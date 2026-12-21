@@ -1,34 +1,57 @@
-# Crypto quant simulation report 数字货币量化模拟报告
+# Crypto Top-10 x Top-10 Simulation 数字货币前10币×前10策略模拟
 
-- Date / 日期: 2026-12-21
-- Data / 数据: SYNTHETIC demo data (fictional, seeded, 750 bars 2023-01-01 → 2025-01-19) 合成演示数据，非真实行情、非实时数据
-- Run / 运行: simulation only, spot long-only, no leverage/shorting, no exchange connection, no real orders 纯模拟，不连交易所、不下真单
+- Run date / 运行日期: 2026-12-21
+- Window / 窗口: 2026-02-05 → 2026-12-20 (319 daily bars, common dates; HYPE listing history limits the window)
+- Initial cash / 初始资金: $100.00, equal sleeves $10.00 per coin, no rebalancing
+- Costs / 成本: 10 bps fee + 5 bps slippage per fill, signal at close, fill at next open
+- Data / 数据: real daily OHLC, Yahoo Finance (9 coins) + Coinbase (HYPE); not intraday real-time
+- Coins / 币种: market-cap top-10 tradable (2026-12-21 CoinPaprika; USDT/USDC stablecoins and STETH excluded, next tradable fill in)
+- Simulation only, spot long-only, no leverage/shorting, no exchange connection, no real orders. 纯模拟，不下真单。
 
-```
-crypto-quant-backtest demo — spot, long-only, no leverage, no shorting
-Source: SYNTHETIC demo data (fictional, seeded) — not real market history 合成演示数据
-Bars: 750  2023-01-01 -> 2025-01-19  cash 10,000.00  fee 10.0bps  slippage 5.0bps
+## Coins 市值前10可交易币
 
-strategy                  return     CAGR  Sharpe  Sortino    maxDD   win%  trades      fees  title
----------------------------------------------------------------------------------------------------
-buy_hold                 116.52%   45.71%    0.92     1.33  -72.14%   100%       1        10  Buy & Hold 买入持有
-ema_cross                 72.10%   30.29%    0.83     1.20  -37.63%    42%      12       461  EMA Crossover EMA 交叉
-macd_trend                42.95%   19.02%    0.63     0.92  -46.86%    43%      28       818  MACD Trend MACD 趋势
-sma_cross                  9.73%    4.63%    0.32     0.46  -61.58%    38%       8       217  SMA Crossover 双均线交叉
-momentum                   8.13%    3.88%    0.29     0.41  -43.09%    42%      19       366  Time-Series Momentum 时间序列动量
-dca                       -1.74%   -0.85%    0.24     0.34  -62.40%     0%       1        19  DCA Ramp 定投建仓
-trend_200                 -0.15%   -0.07%    0.15     0.21  -24.21%    14%       7       109  200-Day Trend Filter 200 日趋势过滤
-vol_target                -6.29%   -3.12%    0.09     0.13  -42.89%    18%      17       313  Volatility Targeting 波动率目标
-rsi_reversion             -5.74%   -2.84%    0.05     0.08  -32.52%    50%       4        88  RSI Mean Reversion RSI 均值回归
-grid_dip                  -8.93%   -4.46%    0.04     0.05  -42.12%    91%      22       234  Grid-Lite Dip Buying 网格抄底（简化）
-fear_greed               -11.12%   -5.59%    0.01     0.02  -53.32%   100%       8       429  Fear & Greed Proxy (RSI) 恐惧贪婪代理
-bollinger_reversion      -16.19%   -8.25%   -0.11    -0.15  -52.07%    54%      13       194  Bollinger Reversion 布林带回归
-donchian                 -19.10%   -9.81%   -0.11    -0.16  -61.38%    17%       6       145  Donchian Breakout 唐奇安突破
+| # | Coin | Mkt-cap rank | Last close (USD) |
+|---|---|---|---|
+| 1 | BTC Bitcoin | #1 | 46,406.3281 |
+| 2 | ETH Ethereum | #2 | 1,540.1575 |
+| 3 | BNB BNB | #5 | 450.8397 |
+| 4 | XRP XRP | #6 | 0.7776 |
+| 5 | SOL Solana | #7 | 59.4429 |
+| 6 | TRX TRON | #8 | 0.2800 |
+| 7 | HYPE Hyperliquid | #9 | 67.2200 |
+| 8 | ZEC Zcash | #11 | 666.7889 |
+| 9 | LEO LEO Token | #12 | 8.8897 |
+| 10 | DOGE Dogecoin | #14 | 0.0488 |
 
-Sorted by Sharpe. Synthetic data proves the workflow works, not that any strategy makes money.
-Try: python3 main.py backtest --strategy trend_200 --chart
-     python3 main.py compare --csv your_btc.csv
-     python3 main.py dca --amount 100 --interval 30
-```
+## Strategy leaderboard 策略排行榜（$100组合）
 
-Synthetic data proves the workflow runs; it does not prove any strategy makes money. 合成数据只证明流程跑通，不代表收益。
+| Rank | Strategy 策略 | Final $ | Return | CAGR | Sharpe | MaxDD | Trades | Fees $ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `ema_cross` EMA 交叉 | 128.89 | +28.89% | +33.69% | 1.08 | -18.28% | 46 | 1.02 |
+| 2 | `sma_cross` 双均线交叉 | 119.72 | +19.72% | +22.87% | 0.86 | -16.40% | 28 | 0.59 |
+| 3 | `donchian` 唐奇安突破 | 106.74 | +6.74% | +7.75% | 0.44 | -14.04% | 21 | 0.41 |
+| 4 | `macd_trend` MACD 趋势 | 98.24 | -1.76% | -2.01% | 0.07 | -30.98% | 114 | 2.41 |
+| 5 | `dca` 定投建仓 | 88.78 | -11.22% | -12.73% | -0.34 | -38.90% | 10 | 0.18 |
+| 6 | `fear_greed` 恐惧贪婪代理 | 89.68 | -10.32% | -11.72% | -0.34 | -29.60% | 31 | 2.21 |
+| 7 | `grid_dip` 网格抄底（简化） | 88.98 | -11.02% | -12.50% | -0.53 | -25.35% | 59 | 0.75 |
+| 8 | `momentum` 时间序列动量 | 80.23 | -19.77% | -22.28% | -0.76 | -33.97% | 44 | 0.79 |
+| 9 | `bollinger_reversion` 布林带回归 | 81.08 | -18.92% | -21.33% | -1.07 | -26.10% | 44 | 0.83 |
+| 10 | `rsi_reversion` RSI 均值回归 | 78.02 | -21.98% | -24.72% | -1.28 | -26.35% | 18 | 0.26 |
+| — | `buy_hold` 买入持有（基准） | 119.09 | +19.09% | +22.13% | 0.64 | -47.74% | 10 | 0.10 |
+
+## Per-coin final equity 每币终值（每格$10起步）
+
+| Strategy | BTC | ETH | BNB | XRP | SOL | TRX | HYPE | ZEC | LEO | DOGE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `sma_cross` | 11.82 | 13.44 | 11.10 | 7.50 | 9.05 | 10.25 | 13.83 | 24.56 | 9.93 | 8.23 |
+| `donchian` | 9.51 | 8.94 | 9.72 | 10.10 | 9.36 | 8.66 | 13.64 | 19.98 | 8.87 | 7.98 |
+| `momentum` | 6.74 | 6.18 | 8.65 | 5.79 | 7.36 | 7.90 | 15.47 | 7.72 | 8.36 | 6.07 |
+| `ema_cross` | 9.79 | 12.25 | 10.93 | 9.09 | 10.95 | 10.27 | 18.65 | 27.64 | 9.26 | 10.06 |
+| `macd_trend` | 8.36 | 8.47 | 6.55 | 6.73 | 12.11 | 9.44 | 15.94 | 15.68 | 8.82 | 6.14 |
+| `bollinger_reversion` | 5.93 | 5.38 | 7.41 | 7.13 | 7.84 | 9.67 | 10.76 | 9.62 | 11.63 | 5.72 |
+| `rsi_reversion` | 6.31 | 7.07 | 7.15 | 6.58 | 6.26 | 9.79 | 10.44 | 7.71 | 10.78 | 5.92 |
+| `grid_dip` | 7.84 | 8.30 | 8.43 | 7.28 | 7.35 | 10.09 | 12.20 | 10.41 | 10.34 | 6.74 |
+| `dca` | 7.00 | 7.95 | 7.43 | 6.70 | 7.46 | 9.03 | 12.50 | 14.71 | 9.70 | 6.31 |
+| `fear_greed` | 6.40 | 7.22 | 7.57 | 6.33 | 6.75 | 9.46 | 16.05 | 13.90 | 9.95 | 6.04 |
+
+Past simulation is not a return promise. Window is short (HYPE history) and ranking can flip in another window. 模拟不代表收益，窗口短，换窗口排名可能反转。

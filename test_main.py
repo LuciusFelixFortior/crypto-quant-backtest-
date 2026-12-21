@@ -448,3 +448,15 @@ class TestSyntheticAndOutputs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTop10(unittest.TestCase):
+    def test_top10_rankings(self):
+        self.assertEqual(len(main.TOP10_STRATEGIES), 10)
+        self.assertEqual(main.TOP10_STRATEGIES[0], "sma_cross")
+        self.assertEqual(main.TOP10_STRATEGIES[-1], "fear_greed")
+        for name in main.TOP10_STRATEGIES:
+            self.assertIn(name, main.STRATEGIES)
+        self.assertEqual(len(main.TOP10_COINS), 10)
+        self.assertEqual(main.TOP10_COINS[0][0], "BTC")
+        self.assertEqual(main.INITIAL_CASH_USD, 100.0)

@@ -28,6 +28,26 @@ python3 main.py sweep --csv your_btc.csv --grid fast=5,10,20 --grid slow=50,100
 python3 main.py walkforward --csv your_btc.csv --grid fast=5,10,20 --grid slow=50,100
 ```
 
+
+## Top-10 coins x top-10 strategies, $100 simulation 前10币×前10策略
+
+Market-cap top-10 tradable coins (2026-12-21: BTC, ETH, BNB, XRP,
+SOL, TRX, HYPE, ZEC, LEO, DOGE — USDT/USDC stablecoins and STETH
+excluded) × ranked top-10 strategies (1 双均线 sma_cross, 2 唐奇安
+donchian, 3 动量 momentum, 4 EMA, 5 MACD, 6 布林带, 7 RSI,
+8 网格, 9 定投, 10 恐惧贪婪). Initial cash **$100**, $10 per coin.
+
+```bash
+python3 top10_run.py   # real daily OHLC, writes reports/top10-latest.md
+```
+
+Latest run (2026-02-05 → 2026-12-20, 319 bars, HYPE history limits
+the window): EMA cross $128.89 (+28.89%, maxDD -18.28%), SMA cross
+$119.72, Donchian $106.74, buy & hold benchmark $119.09 with
+-47.74% drawdown. Full table: `reports/top10-latest.md`.
+Simulation only — not a return promise. 纯模拟，不代表收益。
+
+
 ## The demo leaderboard (synthetic data — read the fine print)
 
 `python3 main.py` runs all 13 strategies on 750 bars of **synthetic,
